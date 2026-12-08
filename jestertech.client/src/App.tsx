@@ -7,6 +7,7 @@ import { useToggleAlertHook } from './hooks/useToggle/useToggleAlert';
 import { lazy } from 'react';
 import AlertBox from './components/ui/AlertBox';
 import ProtectedRoutes from './routes/ProtectedRoutes';
+import ScrollToTop from './routes/ScrollToTop';
 
 const Home = lazy(() => import('./pages/Home'));
 const Products = lazy(() => import('./pages/Products'));
@@ -22,6 +23,7 @@ function App() {
     const { showAlert, message, type } = useToggleAlertHook();
     return (
         <Router>
+            <ScrollToTop />
             {
                 showAlert &&
                 <AlertBox

@@ -31,7 +31,7 @@ const AlertBox = ({ message, type = 'info' }: AlertBoxProps) => {
     const closeTimer = useRef<number>(0);
 
     const dismiss = useCallback(() => {
-        // setClosing(true);
+        setClosing(true);
         closeTimer.current = window.setTimeout(() => setShowAlert(false), 280);
     }, [setShowAlert]);
 
