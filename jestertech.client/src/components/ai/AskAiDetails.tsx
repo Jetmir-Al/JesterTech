@@ -134,7 +134,7 @@ function AskAiDetails({ mode, setDisplay, ids }: IAskAiDetailsProps) {
                             ),
                           }}
                         >
-                          {response.trim() ? "Ask anything about product's specifications!" : response.replace(/<br\s*\/?>/gi, "\n")}
+                          {response.trim() === "" ? "Ask anything about product's specifications!" : response.replace(/<br\s*\/?>/gi, "\n")}
                         </ReactMarkdown>
                 }
                 <p className="ai-icon">
