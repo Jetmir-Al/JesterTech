@@ -14,10 +14,12 @@ import { Link } from "react-router";
 import NoInfo from "../utils/NoInfo";
 import ErrorUtil from "../utils/ErrorUtil";
 import { faRotate } from "@fortawesome/free-solid-svg-icons/faRotate";
+import { useAuthHook } from "../hooks/useAuthHook";
 
 
 const Products = () => {
     const [searchParams, setSearchParams] = useSearchParams();
+    const { authenticated, user } = useAuthHook();
 
     const params = {
         page: searchParams.get("page") || undefined,
@@ -84,7 +86,10 @@ const Products = () => {
                     }
                 </div>
 
-                <AiDisplay mode="general" />
+                {
+                    (authenticated && user) && 
+                    <AiDisplay mode="general" />
+                }
             </div>
             <div className="pageNumbers-container">
                 <div className="pageNumbers">

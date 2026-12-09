@@ -1,6 +1,6 @@
 import "./navbar.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faBars, faMagnifyingGlass, faCartShopping, faUser, faXmark, faSun } from "@fortawesome/free-solid-svg-icons";
+import { faBars, faMagnifyingGlass, faCartShopping, faUser, faSun } from "@fortawesome/free-solid-svg-icons";
 import { faMoon } from "@fortawesome/free-regular-svg-icons/faMoon";
 import { useToggleModeHook } from "../../hooks/useToggle/useToggleModeHook";
 import { useToggleNavbarUtilsHook } from "../../hooks/useToggle/useToggleNavbarUtils";
@@ -12,32 +12,15 @@ import SideBar from "./SideBar";
 import { useAuthHook } from "../../hooks/useAuthHook";
 import { faUserGear } from "@fortawesome/free-solid-svg-icons/faUserGear";
 import { faChartBar } from "@fortawesome/free-solid-svg-icons/faChartBar";
-import { useEffect, useRef } from "react";
 import { faStore } from "@fortawesome/free-solid-svg-icons/faStore";
 import { ToolTip, ToolTipContent, ToolTipTrigger } from "../ui/CustomToolTip";
+import SearchOverlay from "../products/SearchOverlay";
 
 const NavBar = () => {
     const { toggleMode, mode } = useToggleModeHook();
     const { user, authenticated } = useAuthHook();
     const { toggleDisplayForm, openSideBar, openSideBarFunc, openSearchBarFunc, openSearchBar, toggleDisplayFormFunc, toggleForm } = useToggleNavbarUtilsHook();
     const navigate = useNavigate();
-
-    const searchRef = useRef<HTMLFormElement>(null);
-
-    useEffect(() => {
-        const handleClickOutside = (event: MouseEvent) => {
-            if (searchRef.current && !searchRef.current.contains(event.target as Node)) {
-                openSearchBarFunc();
-            }
-        };
-        if (openSearchBar) {
-            document.addEventListener("mousedown", handleClickOutside);
-        }
-
-        return () => {
-            document.removeEventListener("mousedown", handleClickOutside);
-        };
-    }, [openSearchBarFunc, openSearchBar]);
 
     return (
         <>
@@ -183,34 +166,7 @@ const NavBar = () => {
                 )
             }
             {
-                openSearchBar &&
-                <form className="searchbar-container"
-                    ref={searchRef}
-                    onSubmit={
-                        (e: React.SubmitEvent<HTMLFormElement>) => {
-                            e.preventDefault();
-                            const formData = new FormData(e.currentTarget);
-                            navigate(`/products?search=${formData.get("search")}`);
-                            openSearchBarFunc();
-                        }
-                    }>
-                    <label className="searchbar-label">
-                        <input
-                            type="text"
-                            name="search"
-                            placeholder="Search for products, brands and more..."
-                            className="searchbar-input" />
-                        <FontAwesomeIcon
-                            icon={faMagnifyingGlass}
-                            className="searchbar-icon"
-                        />
-                    </label>
-                    <FontAwesomeIcon
-                        icon={faXmark}
-                        className="ri-close-line signup__close"
-                        onClick={() => openSearchBarFunc()}
-                    />
-                </form>
+                openSearchBar && <SearchOverlay />
             }
 
             {

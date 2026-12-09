@@ -7,9 +7,12 @@ import { useGetProductCategories, useGetProductsByCategory } from "../hooks/useQ
 import type { IProduct } from "../types/IProduct";
 import AskAiDetails from "../components/ai/AskAiDetails";
 import { useToggleAlertHook } from "../hooks/useToggle/useToggleAlert";
+import { useAuthHook } from "../hooks/useAuthHook";
+import Button from "../components/ui/Button";
 
 function Compare() {
     const { data: categories } = useGetProductCategories();
+    const { user, authenticated } = useAuthHook();
     const { setMessage, setShowAlert, setType } = useToggleAlertHook();
     const [selectedCategory, setSelectedCategory] = useState<string | null>("");
     const [selectedProducts, setSelectedProducts] = useState<IProduct[]>([]);
@@ -91,12 +94,17 @@ function Compare() {
                             <div className="comparison-table-wrapper">
                                 <div className="table-header-actions">
                                     <h4>Technical Specifications Matrix</h4>
-                                    <button
-                                        className="ask-ai-compare-btn"
-                                        onClick={() => setAskAi(a => !a)}
-                                    >
-                                        Ask AI to Analyze Comparison
-                                    </button>
+                                    {
+                                        (authenticated && user) &&
+                                        <Button
+                                            className="ask-ai-compare-btn"
+                                            onClick={() => setAskAi(a => !a)}
+                                            disabled={selectedProducts.length < 2}
+                                            type="button"
+                                        >
+                                            Ask AI to Analyze Comparison
+                                        </Button>
+                                    }
                                 </div>
                                 <table className="compare-table">
                                     <thead>
@@ -132,7 +140,7 @@ function Compare() {
                 )}
             </div>
 
-            {askAi && (
+            {(askAi && authenticated && user) && (
                 <div className="compare-ai-wrapper">
                     <AskAiDetails mode="compare"
                         setDisplay={() => setAskAi(false)}

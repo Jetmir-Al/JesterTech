@@ -113,7 +113,10 @@ const ProductDetails = () => {
                     }
                 </>
             }
-            <AiDisplay mode="details" />
+            {
+                (authenticated && user) && 
+                    <AiDisplay mode="details" />
+            }
         </div>
     );
 

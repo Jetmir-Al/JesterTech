@@ -90,7 +90,7 @@ namespace JesterTech.Server.Services.Service
         {
             var filter = new FilterBuilder<Products>();
 
-            filter.AddFilter(data => data.Title.Contains(search) || data.Brand.Contains(search), !string.IsNullOrEmpty(search));
+            filter.AddFilter(data => data.Title.ToLower().Contains(search.ToLower()) || data.Brand.ToLower().Contains(search.ToLower()), !string.IsNullOrEmpty(search));
             filter.AddFilter(data => categories.Contains(data.Category), categories != null && categories.Count > 0);
            
 
