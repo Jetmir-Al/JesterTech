@@ -104,6 +104,24 @@ const SideBar = () => {
                             ))
                         }
                         </div>
+                        <div className="tab-group">
+                            <p>Services</p>
+                            {
+                                NavigationSideBar[3].map((p, index) => (
+                                    <Button
+                                        className=""
+                                        onClick={() => {
+                                            navigate(p.navigate);
+                                            openSideBarFunc();
+                                        }}
+                                        type="button"
+                                        key={index}>
+                                        <FontAwesomeIcon icon={p.icon} />
+                                        {p.label}
+                                    </Button>
+                                ))
+                            }
+                        </div>
                         {
                             (authenticated && user) &&
                             <div className="tab-group">

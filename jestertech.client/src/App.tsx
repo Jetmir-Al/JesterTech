@@ -17,6 +17,12 @@ const ProductDetails = lazy(() => import('./components/products/ProductDetails')
 const Profile = lazy(() => import('./pages/Profile'));
 const Compare = lazy(() => import('./pages/Compare'));
 const Dashboard = lazy(() => import('./pages/Dashboard'));
+const About = lazy(() => import('./pages/service/About'));
+const Categories = lazy(() => import('./pages/service/Categories'));
+const Contact = lazy(() => import('./pages/service/Contact'));
+const FAQ = lazy(() => import('./pages/service/FAQ'));
+const Returns = lazy(() => import('./pages/service/Returns'));
+const Terms = lazy(() => import('./pages/service/Terms'));
 
 
 function App() {
@@ -42,6 +48,12 @@ function App() {
                 <Route path="/products/:id" element={<ProductDetails />} />
                 <Route path="/cart" element={<Cart />} />
                 <Route path="/compare" element={<Compare />} />
+                <Route path="/categories" element={<Categories />} />
+                <Route path="/about" element={<About />} />
+                <Route path="/contact" element={<Contact />} />
+                <Route path="/terms" element={<Terms />} />
+                <Route path="/faq" element={<FAQ />} />
+                <Route path="/returns" element={<Returns />} />
                 <Route element={<ProtectedRoutes />}>
                     <Route path="/profile" element={<Profile />} />
                 </Route>
