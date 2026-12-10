@@ -7,6 +7,7 @@ import { useCreatePurchase } from "../../hooks/useQueries/usePurchaseQueries";
 import { useCartHook } from "../../hooks/useCartHook";
 import type { PurchaseFormProps } from "../../types/IPurchase";
 import { faShieldHalved } from "@fortawesome/free-solid-svg-icons/faShieldHalved";
+import "./purchase.css";
 
 function PurchaseForm({ setBuyForm, Quantity, id, productName, productPrice }: PurchaseFormProps) {
 
@@ -89,6 +90,7 @@ function PurchaseForm({ setBuyForm, Quantity, id, productName, productPrice }: P
                                     type="number" 
                                     min="1" 
                                     max={Quantity} 
+                                    
                                     className="purchase-input" 
                                     required
                                     value={quantity}
@@ -105,6 +107,7 @@ function PurchaseForm({ setBuyForm, Quantity, id, productName, productPrice }: P
                             <Button
                                 type="button"
                                 className="purchase-action-btn"
+                                disabled={quantity <= 0 || quantity > Quantity}
                                 onClick={() => setStep(2)}
                             >
                                 Continue to Payment
