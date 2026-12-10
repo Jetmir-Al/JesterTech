@@ -193,8 +193,8 @@
 }
 
     .sortFilter-trigger-btn:hover {
-        background-color: var(--color-surface-hover);
-        border-color: var(--color-border-hover);
+        background-color: var(--color-surface-alt);
+        border-color: var(--color-border-strong);
     }
 
 /* Dropdown Card Wrapper */
@@ -229,14 +229,14 @@
     font-size: 0.9rem;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    color: #6c757d;
+    color: var(--color-text-light);
     margin-bottom: 10px;
 }
 
 .filter-divider {
     border: none;
     height: 1px;
-    background-color: #eee;
+    background-color: var(--color-border);
     margin: 16px 0;
 }
 
@@ -260,21 +260,22 @@
     align-items: center;
     gap: 8px;
     padding: 8px 12px;
-    background: #f8f9fa;
-    border: 1px solid #e9ecef;
+    background: var(--color-surface-alt);
+    border: 1px solid var(--color-border);
     border-radius: 6px;
     font-size: 0.85rem;
+    color: var(--color-text);
     cursor: pointer;
     transition: all 0.15s ease;
 }
 
     .radio-pill:hover {
-        background: #eef2f7;
-        border-color: #cbd5e1;
+        background: var(--color-border);
+        border-color: var(--color-border-strong);
     }
 
     .radio-pill input[type="radio"] {
-        accent-color: #2563eb;
+        accent-color: var(--color-primary);
     }
 
 /* Category Filter Scroll Area */
@@ -287,8 +288,8 @@
 
 .filter-badge {
     font-size: 0.75rem;
-    background: #e0e7ff;
-    color: #3730a3;
+    background: var(--color-primary);
+    color: var(--color-text-inverse);
     padding: 2px 6px;
     border-radius: 4px;
     font-weight: 600;
@@ -309,7 +310,7 @@
     }
 
     .filterForm-scrollable::-webkit-scrollbar-thumb {
-        background: #cbd5e1;
+        background: var(--color-border-strong);
         border-radius: 4px;
     }
 
@@ -318,7 +319,7 @@
     align-items: center;
     gap: 10px;
     font-size: 0.9rem;
-    color: #1e293b;
+    color: var(--color-text);
     cursor: pointer;
     padding: 4px 0;
 }
@@ -326,7 +327,7 @@
     .checkbox-row input[type="checkbox"] {
         width: 16px;
         height: 16px;
-        accent-color: #2563eb;
+        accent-color: var(--color-primary);
         cursor: pointer;
     }
 
@@ -336,13 +337,13 @@
     gap: 10px;
     margin-top: 20px;
     padding-top: 12px;
-    border-top: 1px solid #f1f5f9;
+    border-top: 1px solid var(--color-border);
 }
 
 .apply-btn {
     flex: 1;
-    background-color: #2563eb !important;
-    color: white !important;
+    background-color: var(--color-primary) !important;
+    color: var(--color-text-inverse) !important;
     border: none;
     padding: 10px;
     border-radius: 6px;
@@ -352,14 +353,14 @@
 }
 
     .apply-btn:hover {
-        background-color: #1d4ed8 !important;
+        background-color: var(--color-primary-hover) !important;
     }
 
 .closeSortFilter {
     flex: 1;
-    background-color: #f1f5f9 !important;
-    color: #475569 !important;
-    border: none;
+    background-color: var(--color-surface-alt) !important;
+    color: var(--color-text) !important;
+    border: 1px solid var(--color-border);
     padding: 10px;
     border-radius: 6px;
     font-weight: 600;
@@ -368,7 +369,7 @@
 }
 
     .closeSortFilter:hover {
-        background-color: #e2e8f0 !important;
+        background-color: var(--color-border) !important;
     }
 
 

@@ -29,6 +29,7 @@ function SearchBar() {
                 placeholder="What are you looking?"
                 className="search-input"
                 name="search"
+                key={searchParams.get("search") || ""}
                 defaultValue={searchParams.get("search") || ""}
             />
         </form>

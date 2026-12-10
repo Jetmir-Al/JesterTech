@@ -11,7 +11,7 @@ namespace JesterTech.Server.Controllers
     public class AiController(IAiService aiService) : ControllerBase
     {
 
-
+        [Authorize]
         [HttpPost("ask")]
         public async Task<IActionResult> AskProductAi([FromBody] AiQuestionDTO dto, CancellationToken cancellationToken)
         {
@@ -19,6 +19,7 @@ namespace JesterTech.Server.Controllers
             return Ok(new { answer });
         }
 
+        [Authorize]
         [HttpPost("ask-general")]
         public async Task<IActionResult> AskGlobalAi([FromBody] GeneralQuestionDTO dto, CancellationToken cancellationToken)
         {
@@ -42,6 +43,7 @@ namespace JesterTech.Server.Controllers
             return Ok(new { answer });
         }
 
+        [Authorize]
         [HttpPost("ask-AiCompare")]
         public async Task<IActionResult> AskCompareAi([FromBody] CompareAiQuestionDTO dto, CancellationToken cancellationToken)
         {

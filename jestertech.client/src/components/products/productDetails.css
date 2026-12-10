@@ -79,7 +79,8 @@
     display: flex;
     gap: 10px;
     flex-direction: column;
-    width: 25%;
+    min-width: 25%;
+    max-width: 30%;
 }
 
     .productInfo h4 {
@@ -105,6 +106,7 @@
 
     .productInfo {
         width: 45%;
+        max-width: unset;
     }
 
         .productInfo h4 {

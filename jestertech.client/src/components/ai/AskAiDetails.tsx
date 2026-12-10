@@ -4,6 +4,8 @@ import "./ai.css";
 import { faArrowRight, faSpinner, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { useState } from "react";
 import { useParams } from "react-router";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { useAskAi, useAskAiCompare, useAskAiGeneral, useAskAiPurchases } from "../../hooks/useQueries/useAiQueries";
 import Loading from "../../utils/Loading";
 import { faRobot } from "@fortawesome/free-solid-svg-icons/faRobot";
@@ -119,14 +121,21 @@ function AskAiDetails({ mode, setDisplay, ids }: IAskAiDetailsProps) {
                 />
             </div>
 
-            <div className="ai-response">
+            <div className="ai-response ai-response-markdown">
                 {
                     isPending || pendingGeneral || pendingCompare || pendingPurchases ? <Loading /> :
-                        <pre className="ai-response-text">
-                            {
-                                response.split("*").join("") || "Ask anything about product's specifications!"
-                            }
-                        </pre>
+                       <ReactMarkdown
+                          remarkPlugins={[remarkGfm]}
+                          components={{
+                            table: ({ children }) => (
+                              <div className="ai-table-wrapper">
+                                <table>{children}</table>
+                              </div>
+                            ),
+                          }}
+                        >
+                          {response.trim() === "" ? "Ask anything about product's specifications!" : response.replace(/<br\s*\/?>/gi, "\n")}
+                        </ReactMarkdown>
                 }
                 <p className="ai-icon">
                     <FontAwesomeIcon icon={faRobot} />
