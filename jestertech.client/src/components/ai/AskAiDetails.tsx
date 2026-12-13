@@ -112,7 +112,7 @@ function AskAiDetails({ mode, setDisplay, ids }: IAskAiDetailsProps) {
                 <div className="ai-brand-info">
                     <span className="ai-pulse-dot"></span>
                     <FontAwesomeIcon icon={faRobot} />
-                    <span>Ecom Tech AI</span>
+                    <span>JesterTech AI</span>
                 </div>
                 <FontAwesomeIcon
                     icon={faXmark}

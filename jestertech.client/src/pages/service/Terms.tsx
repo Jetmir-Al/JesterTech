@@ -7,7 +7,7 @@ function Terms() {
                 <span className="service-eyebrow">Legal</span>
                 <h1 className="service-title">Termat &amp; Kushtet</h1>
                 <p className="service-lead">
-                    The rules that apply when you browse, order and buy at EcomTech,
+                    The rules that apply when you browse, order and buy at JesterTech,
                     written in plain language instead of legalese. Last updated December 2026.
                 </p>
             </header>
@@ -15,7 +15,7 @@ function Terms() {
             <section className="service-section">
                 <h2>1. General</h2>
                 <p>
-                    These terms govern the use of the EcomTech online store and every purchase made through it.
+                    These terms govern the use of the JesterTech online store and every purchase made through it.
                     By placing an order you confirm that you have read and accepted them.
                     The store is operated from Prishtine, Kosova, and Kosovan consumer law applies.
                 </p>

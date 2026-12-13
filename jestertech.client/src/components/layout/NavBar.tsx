@@ -45,7 +45,7 @@ const NavBar = () => {
                         className="navbar-title"
                         type="button"
                         onClick={() => navigate("/")}                    >
-                        ECOM TECH
+                        JesterTech
                     </Button>
                 </div>
                 <div className="navbar-right">

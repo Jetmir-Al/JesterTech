@@ -43,7 +43,7 @@ function SignUp() {
 
                 <div className="auth-header">
                     <h3>Create Account</h3>
-                    <p>Join EcomTech for fast & secure checkout</p>
+                    <p>Join JesterTech for fast & secure checkout</p>
                 </div>
 
                 <form className="signup__form" onSubmit={handleSignup}>

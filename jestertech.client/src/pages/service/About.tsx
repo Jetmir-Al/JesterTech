@@ -9,7 +9,7 @@ function About() {
                 <span className="service-eyebrow">About Us</span>
                 <h1 className="service-title">Tech worth trusting, in Prishtina and beyond</h1>
                 <p className="service-lead">
-                    EcomTech began as a small repair bench with one rule: never sell something we would not use ourselves.
+                    JesterTech began as a small repair bench with one rule: never sell something we would not use ourselves.
                     Today we are one of Kosovo's most loved electronics stores, and that rule still ships with every order.
                 </p>
             </header>
@@ -62,7 +62,7 @@ function About() {
             </section>
 
             <section className="service-section">
-                <h2>EcomTech in numbers</h2>
+                <h2>JesterTech in numbers</h2>
                 <div className="service-stats">
                     <div className="service-stat">
                         <strong>5,000+</strong>

@@ -8,7 +8,7 @@ const Footer = () => {
         <footer className="footer-container">
             <div className="footer-content">
                 <div className="footer-info brand-col">
-                    <h3 className="footer-brand">EcomTech</h3>
+                    <h3 className="footer-brand">JesterTech</h3>
                     <p className="footer-desc">
                         Your ultimate destination for cutting-edge electronics, high-end smartphones,
                         gaming rigs, and smart home appliances in Kosovo.
@@ -20,7 +20,7 @@ const Footer = () => {
                         <FontAwesomeIcon icon={faPhone} /> +383 (44) 000-000
                     </div>
                     <div className="footer-contact-item">
-                        <FontAwesomeIcon icon={faEnvelope} /> info@ecomTech-ks.com
+                        <FontAwesomeIcon icon={faEnvelope} /> info@JesterTech-ks.com
                     </div>
                 </div>
 
@@ -63,7 +63,7 @@ const Footer = () => {
             <hr className="footer-divider" />
 
             <div className="footer-bottom">
-                <p className="footer-text">© {new Date().getFullYear()} EcomTech. All rights reserved.</p>
+                <p className="footer-text">© {new Date().getFullYear()} JesterTech. All rights reserved.</p>
                 <div className="payment-badges">
                     <span>Secure Checkout</span>
                 </div>

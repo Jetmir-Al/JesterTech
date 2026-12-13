@@ -41,7 +41,7 @@ const SideBar = () => {
     return (
         <div className="sidebar-container" ref={sideBarRef}>
             <div className="sidebar-close">
-                <h4>ECOM TECH</h4>
+                <h4>JesterTech</h4>
                 <Button
                     type="button"
                     onClick={() => openSideBarFunc()}
