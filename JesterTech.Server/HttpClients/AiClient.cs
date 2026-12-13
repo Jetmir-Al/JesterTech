@@ -41,7 +41,8 @@ namespace JesterTech.Server.HttpClients
             if (!response.IsSuccessStatusCode)
             {
                 var errorResponse = await response.Content.ReadAsStringAsync(cancellationToken);
-                throw new HttpRequestException($"Problem with AI API request!");
+                throw new HttpRequestException(
+                    $"Groq API error {(int)response.StatusCode} ({response.ReasonPhrase}): {errorResponse}");
             }
 
             var responseString = await response.Content.ReadAsStringAsync(cancellationToken);
