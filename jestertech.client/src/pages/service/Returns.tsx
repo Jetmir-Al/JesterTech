@@ -9,7 +9,7 @@ function Returns() {
                 <span className="service-eyebrow">Customer Service</span>
                 <h1 className="service-title">Returns Policy</h1>
                 <p className="service-lead">
-                    Changed your mind, or something arrived wrong? Here is exactly how returns work at EcomTech,
+                    Changed your mind, or something arrived wrong? Here is exactly how returns work at JesterTech,
                     with no fine print hidden anywhere else.
                 </p>
             </header>
@@ -20,7 +20,7 @@ function Returns() {
                     <li>
                         <div>
                             <h3>Tell us within the return window</h3>
-                            <p>Call us or email info@ecomTech-ks.com with your order number and the reason for the return.</p>
+                            <p>Call us or email info@JesterTech-ks.com with your order number and the reason for the return.</p>
                         </div>
                     </li>
                     <li>

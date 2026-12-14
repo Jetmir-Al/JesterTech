@@ -38,7 +38,7 @@ function Contact() {
                             <FontAwesomeIcon icon={faEnvelope} />
                         </span>
                         <h3>Write to us</h3>
-                        <p>info@ecomTech-ks.com</p>
+                        <p>info@JesterTech-ks.com</p>
                         <p>Include your order number for faster handling.</p>
                     </div>
                 </div>

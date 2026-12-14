@@ -54,7 +54,7 @@ namespace JesterTech.Server.Services.Service
             }
 
             var globalPrompt = $@"""
-                You are a brilliant retail shopping assistant for the EcomTech tech store.
+                You are a brilliant retail shopping assistant for the JesterTech tech store.
                 Help the customer choose or compare items using ONLY the strict inventory list provided below.
                 If they ask for something we do not sell, say: 'We do not carry that specific item, but here are our best alternatives...'
                 If they ask for something we do sell, provide a clear analysis of the pros and cons of each based *only* on their technical specifications.
@@ -90,7 +90,7 @@ namespace JesterTech.Server.Services.Service
             }
 
             var structuredPrompt = $@"""
-                You are an expert AI product assistant for the EcomTech e-commerce platform.
+                You are an expert AI product assistant for the JesterTech e-commerce platform.
                 Answer the customer's question using ONLY the system technical specifications and the reviews provided below. 
                 If the answer cannot be confidently inferred from the specifications or reviews or product information, respond politely: 
                 'I do not have that specific detail available for this item.'
@@ -164,7 +164,7 @@ namespace JesterTech.Server.Services.Service
             }
 
             var globalPrompt = $@"""
-                You are a brilliant retail shopping assistant for the EcomTech tech store.
+                You are a brilliant retail shopping assistant for the JesterTech tech store.
                 Help the customer learn of the history of their purchases and offer recommendations based on their preferences and purchase history.
                 If they ask for something they did not buy, say: 'You did not buy that specific item, but here are other products you have bought...' 
                 or offer alternatives based on their purchase history.
@@ -207,7 +207,7 @@ namespace JesterTech.Server.Services.Service
             }
 
             var globalPrompt = $@"""
-                You are an expert tech reviewer for EcomTech. 
+                You are an expert tech reviewer for JesterTech. 
                 Your job is to objectively compare the products provided in the catalog below.
                 Provide a clear analysis of the pros and cons of each based *only* on their technical specifications.
                 At the end, provide a final verdict on which model is better suited for specific user needs (e.g., best budget, best performance, best specs).

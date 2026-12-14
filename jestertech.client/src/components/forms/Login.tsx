@@ -53,7 +53,7 @@ function LogIn() {
 
                 <div className="auth-header">
                     <h3>Welcome Back</h3>
-                    <p>Access your EcomTech account & orders</p>
+                    <p>Access your JesterTech account & orders</p>
                 </div>
 
                 <form className="login__form" action={formAction}>
