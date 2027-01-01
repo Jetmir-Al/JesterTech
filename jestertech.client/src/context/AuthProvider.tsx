@@ -1,7 +1,7 @@
 import { type ReactNode } from "react";
 import { AuthContext } from "./AuthContext";
-import { useAuthStatus } from "../hooks/useQueries/useAuthQueries";
 import Loading from "../utils/Loading";
+import { useAuthStatus } from "../module/auth/hooks/useAuthQueries";
 interface IAuthProvider {
     children: ReactNode
 }

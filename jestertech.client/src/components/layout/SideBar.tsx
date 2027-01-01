@@ -3,7 +3,7 @@ import "./sidebar.css";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
 import { useToggleNavbarUtilsHook } from "../../hooks/useToggle/useToggleNavbarUtils";
 import Button from "../ui/Button";
-import { useGetProductCategories } from "../../hooks/useQueries/useProductQueries";
+import { useGetProductCategories } from "../../module/product/hooks/useProductQueries";
 import Loading from "../../utils/Loading";
 import { useNavigate } from "react-router";
 import { useRef, useEffect, useState } from "react";
@@ -76,21 +76,21 @@ const SideBar = () => {
                 <div className="sidebar-navigations">
                     <div className="tab-group">
                         <p>Overview</p>
-                            {
-                                filterNavigation.map((p, index) => (
-                                    <Button
-                                        className=""
-                                        onClick={() => {
-                                            navigate(p.navigate);
-                                            openSideBarFunc();
-                                        }}
-                                        type="button"
-                                        key={index}>
-                                        <FontAwesomeIcon icon={p.icon} />
-                                        {p.label}
-                                    </Button>
-                                ))
-                            }
+                        {
+                            filterNavigation.map((p, index) => (
+                                <Button
+                                    className=""
+                                    onClick={() => {
+                                        navigate(p.navigate);
+                                        openSideBarFunc();
+                                    }}
+                                    type="button"
+                                    key={index}>
+                                    <FontAwesomeIcon icon={p.icon} />
+                                    {p.label}
+                                </Button>
+                            ))
+                        }
                     </div>
                     <div className="tab-group">
                         <p>Shopping</p>
@@ -109,11 +109,31 @@ const SideBar = () => {
                                 </Button>
                             ))
                         }
-                        </div>
+                    </div>
+                    <div className="tab-group">
+                        <p>Services</p>
+                        {
+                            NavigationSideBar[3].map((p, index) => (
+                                <Button
+                                    className=""
+                                    onClick={() => {
+                                        navigate(p.navigate);
+                                        openSideBarFunc();
+                                    }}
+                                    type="button"
+                                    key={index}>
+                                    <FontAwesomeIcon icon={p.icon} />
+                                    {p.label}
+                                </Button>
+                            ))
+                        }
+                    </div>
+                    {
+                        (authenticated && user) &&
                         <div className="tab-group">
-                            <p>Services</p>
+                            <p>My Account</p>
                             {
-                                NavigationSideBar[3].map((p, index) => (
+                                NavigationSideBar[2].map((p, index) => (
                                     <Button
                                         className=""
                                         onClick={() => {
@@ -128,27 +148,7 @@ const SideBar = () => {
                                 ))
                             }
                         </div>
-                        {
-                            (authenticated && user) &&
-                            <div className="tab-group">
-                                <p>My Account</p>
-                                {
-                                    NavigationSideBar[2].map((p, index) => (
-                                        <Button
-                                            className=""
-                                            onClick={() => {
-                                                navigate(p.navigate);
-                                                openSideBarFunc();
-                                            }}
-                                            type="button"
-                                            key={index}>
-                                            <FontAwesomeIcon icon={p.icon} />
-                                            {p.label}
-                                        </Button>
-                                    ))
-                                }
-                            </div>
-                        }
+                    }
                 </div>
             }
             {
@@ -156,24 +156,24 @@ const SideBar = () => {
                 <div className="sidebar-show">
                     {
                         isLoading ? <Loading /> :
-                            isError ? <ErrorUtil 
+                            isError ? <ErrorUtil
                                 msg="Failed to load product categories"
                                 func={refetch}
                             /> :
                                 Categories?.length === 0 ? <NoInfo noInfo="No product categories available" /> :
-                                Categories?.map((c: string, index: number) => (
-                                    <Button
-                                        key={index}
-                                    className=""
-                                    type="button"
-                                    onClick={() => {
-                                        navigate(`products?page=1&categories=${c}`);
-                                        openSideBarFunc();
-                                    }}
-                                >
-                                    {c}
-                                </Button>
-                            ))
+                                    Categories?.map((c: string, index: number) => (
+                                        <Button
+                                            key={index}
+                                            className=""
+                                            type="button"
+                                            onClick={() => {
+                                                navigate(`products?page=1&categories=${c}`);
+                                                openSideBarFunc();
+                                            }}
+                                        >
+                                            {c}
+                                        </Button>
+                                    ))
                     }
                 </div>
             }

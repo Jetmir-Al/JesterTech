@@ -9,20 +9,20 @@ import AlertBox from './components/ui/AlertBox';
 import ProtectedRoutes from './routes/ProtectedRoutes';
 import ScrollToTop from './routes/ScrollToTop';
 
-const Home = lazy(() => import('./pages/Home'));
-const Products = lazy(() => import('./pages/Products'));
-const NotFound = lazy(() => import('./pages/NotFound'));
-const Cart = lazy(() => import('./pages/Cart'));
-const ProductDetails = lazy(() => import('./components/products/ProductDetails'));
-const Profile = lazy(() => import('./pages/Profile'));
-const Compare = lazy(() => import('./pages/Compare'));
-const Dashboard = lazy(() => import('./pages/Dashboard'));
-const About = lazy(() => import('./pages/service/About'));
-const Categories = lazy(() => import('./pages/service/Categories'));
-const Contact = lazy(() => import('./pages/service/Contact'));
-const FAQ = lazy(() => import('./pages/service/FAQ'));
-const Returns = lazy(() => import('./pages/service/Returns'));
-const Terms = lazy(() => import('./pages/service/Terms'));
+const Home = lazy(() => import('./module/dashboard/pages/Home'));
+const Products = lazy(() => import('./module/product/pages/Products'));
+const NotFound = lazy(() => import('./module/static/pages/NotFound'));
+const Cart = lazy(() => import('./module/static/pages/Cart'));
+const ProductDetails = lazy(() => import('./module/product/pages/ProductDetails'));
+const Profile = lazy(() => import('./module/auth/pages/Profile'));
+const Compare = lazy(() => import('./module/product/pages/Compare'));
+const Dashboard = lazy(() => import('./module/admin/pages/Dashboard'));
+const About = lazy(() => import('./module/static/pages/About'));
+const Categories = lazy(() => import('./module/static/pages/Categories'));
+const Contact = lazy(() => import('./module/static/pages/Contact'));
+const FAQ = lazy(() => import('./module/static/pages/FAQ'));
+const Returns = lazy(() => import('./module/static/pages/Returns'));
+const Terms = lazy(() => import('./module/static/pages/Terms'));
 
 
 function App() {

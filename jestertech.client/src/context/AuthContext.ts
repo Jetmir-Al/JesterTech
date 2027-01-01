@@ -1,5 +1,5 @@
 import { createContext } from "react";
-import type { IUser } from "../types/IUser";
+import type { IUser } from "../module/auth/utils/IUser";
 
 interface IAuthContext {
     authenticated: boolean,

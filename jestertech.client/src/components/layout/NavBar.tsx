@@ -5,8 +5,8 @@ import { faMoon } from "@fortawesome/free-regular-svg-icons/faMoon";
 import { useToggleModeHook } from "../../hooks/useToggle/useToggleModeHook";
 import { useToggleNavbarUtilsHook } from "../../hooks/useToggle/useToggleNavbarUtils";
 import Button from "../ui/Button";
-import LogIn from "../forms/Login";
-import SignUp from "../forms/Signup";
+import LogIn from "../../module/auth/components/Login";
+import SignUp from "../../module/auth/components/Signup";
 import { useNavigate } from "react-router";
 import SideBar from "./SideBar";
 import { useAuthHook } from "../../hooks/useAuthHook";
@@ -14,7 +14,7 @@ import { faUserGear } from "@fortawesome/free-solid-svg-icons/faUserGear";
 import { faChartBar } from "@fortawesome/free-solid-svg-icons/faChartBar";
 import { faStore } from "@fortawesome/free-solid-svg-icons/faStore";
 import { ToolTip, ToolTipContent, ToolTipTrigger } from "../ui/CustomToolTip";
-import SearchOverlay from "../products/SearchOverlay";
+import SearchOverlay from "../../module/product/components/SearchOverlay";
 import BrandMark from "../ui/BrandMark";
 
 const NavBar = () => {

@@ -4,7 +4,7 @@ import type { ICard } from "../../types/ICard";
 import Button from "./Button";
 import "./card.css";
 import { useCartHook } from "../../hooks/useCartHook";
-import { getImageUrl } from "../../api/productApi";
+import { getImageUrl } from "../../module/product/sdk/productApi";
 
 const Card = ({ img, price, name, rating, cartItem }: ICard) => {
     const { addCartItems } = useCartHook();
