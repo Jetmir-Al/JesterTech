@@ -113,7 +113,7 @@
     padding: 0.55rem 0.9rem;
     font-size: 0.85rem;
     font-weight: 600;
-    color: #fff;
+    color: var(--color-text-inverse);
     background-color: var(--color-primary, #b91c1c);
     border: none;
     border-radius: 8px;
