@@ -17,6 +17,21 @@
     align-items: center;
 }
 
+.hero-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: conic-gradient(from 45deg,
+            color-mix(in srgb, var(--color-primary) 8%, transparent) 0 25%,
+            transparent 0 50%,
+            color-mix(in srgb, var(--color-accent) 10%, transparent) 0 75%,
+            transparent 0);
+    background-size: 28px 28px;
+    -webkit-mask-image: linear-gradient(to bottom, black, transparent 75%);
+    mask-image: linear-gradient(to bottom, black, transparent 75%);
+    pointer-events: none;
+}
+
 .hero-container {
     max-width: 1280px;
     margin: 50px auto;
@@ -43,6 +58,7 @@
 .hero-badge {
     display: inline-flex;
     align-items: center;
+    gap: 0.5rem;
     width: fit-content;
     padding: 0.375rem 0.875rem;
     border-radius: 9999px;
@@ -53,12 +69,25 @@
     border: 1px solid var(--color-primary-hover);
 }
 
+.hero-badge-mark {
+    width: 1rem;
+    height: 1rem;
+}
+
 .hero-title {
-    font: var(--h1);
-    font-weight: 800;
-    color: var(--color-title);
+    font-family: var(--font-display);
+    font-size-adjust: from-font;
+    font-weight: 600;
+    font-size: var(--text-4xl);
     line-height: 1.15;
-    letter-spacing: -0.025em;
+    color: var(--color-title);
+}
+
+.hero-title-accent {
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 8px;
 }
 
 
@@ -202,7 +231,7 @@
     }
 
     .hero-title {
-        font: var(--h2);
+        font-size: var(--text-3xl);
     }
 
     .hero-description {
@@ -247,7 +276,101 @@
     }
 
     .hero-title {
-        font: var(--h2);
+        font-size: var(--text-3xl);
+    }
+}
+
+/* Brand band */
+.brand-band {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--color-ink);
+    color: var(--color-bone);
+    padding: 3.5rem 2rem;
+}
+
+.brand-band::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: conic-gradient(from 45deg,
+            color-mix(in srgb, var(--color-primary) 22%, transparent) 0 25%,
+            transparent 0 50%,
+            color-mix(in srgb, var(--color-accent) 16%, transparent) 0 75%,
+            transparent 0);
+    background-size: 34px 34px;
+    opacity: 0.35;
+    -webkit-mask-image: radial-gradient(ellipse at center, black, transparent 78%);
+    mask-image: radial-gradient(ellipse at center, black, transparent 78%);
+    pointer-events: none;
+}
+
+.brand-band-inner {
+    position: relative;
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2.5rem;
+}
+
+.brand-band-logo {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 1px solid var(--color-accent);
+    box-shadow: 0 0 0 6px var(--color-ink-soft), 0 18px 40px rgba(0, 0, 0, 0.5);
+}
+
+.brand-band-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 34rem;
+}
+
+.brand-band-title {
+    font-family: var(--font-display);
+    font-size-adjust: from-font;
+    font-size: var(--text-3xl);
+    line-height: var(--lh-tight);
+    color: var(--color-bone);
+}
+
+.brand-band-copy p {
+    color: hsl(40, 15%, 78%);
+}
+
+.brand-band-cta {
+    width: fit-content;
+    background-color: var(--color-primary);
+    color: var(--color-text-inverse);
+    border: none;
+    padding: 0.65rem 1.4rem;
+    border-radius: 10px;
+    font-weight: var(--fw-semibold);
+    transition: background-color 0.2s ease;
+}
+
+.brand-band-cta:hover {
+    background-color: var(--color-primary-hover);
+}
+
+@media screen and (max-width: 768px) {
+    .brand-band-inner {
+        text-align: center;
+    }
+
+    .brand-band-copy {
+        align-items: center;
+    }
+
+    .brand-band-logo {
+        width: 140px;
+        height: 140px;
     }
 }
 

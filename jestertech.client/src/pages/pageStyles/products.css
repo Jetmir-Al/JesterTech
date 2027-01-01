@@ -4,6 +4,74 @@
     align-items: center;
     min-height: 90vh;
 }
+
+.products-hero {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    margin-top: 100px;
+    padding: 2.5rem 2rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.products-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: conic-gradient(from 45deg,
+            color-mix(in srgb, var(--color-primary) 7%, transparent) 0 25%,
+            transparent 0 50%,
+            color-mix(in srgb, var(--color-accent) 9%, transparent) 0 75%,
+            transparent 0);
+    background-size: 26px 26px;
+    -webkit-mask-image: linear-gradient(to bottom, black, transparent 85%);
+    mask-image: linear-gradient(to bottom, black, transparent 85%);
+    pointer-events: none;
+}
+
+.products-eyebrow {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: fit-content;
+    font-size: var(--text-xs);
+    font-weight: var(--fw-semibold);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--color-primary);
+}
+
+.products-eyebrow-mark {
+    width: 1rem;
+    height: 1rem;
+}
+
+.products-title {
+    position: relative;
+    font-family: var(--font-display);
+    font-size-adjust: from-font;
+    font-size: var(--text-3xl);
+    line-height: var(--lh-tight);
+    font-weight: var(--fw-semibold);
+    color: var(--color-title);
+    width: fit-content;
+}
+
+.products-title::after {
+    content: "";
+    display: block;
+    width: 4.5rem;
+    height: 3px;
+    margin-top: 0.5rem;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+}
+
 .productSearch-container {
     display: flex;
     flex-direction: row;
@@ -14,7 +82,6 @@
     color: var(--color-text);
     background-color: var(--color-border);
     padding: 2rem 1.5rem;
-    margin-top: 100px;
 }
 
 .productSearch-form {
@@ -81,6 +148,14 @@
 .productCard {
     display: flex;
     flex-direction: column;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.productCard:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-accent);
 }
 
 
@@ -135,9 +210,9 @@
 
     /* Active Page Style */
     .pageLink.active {
-        background-color: var(--color-title);
+        background-color: var(--color-primary);
         color: var(--color-text-inverse);
-        border-color: var(--color-title);
+        border-color: var(--color-primary);
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
     }
 

@@ -3,10 +3,12 @@ import Featured from "../components/home/Featured";
 import Services from "../components/home/Services";
 import Brands from "../components/home/Brands";
 import Button from "../components/ui/Button";
+import BrandMark from "../components/ui/BrandMark";
 import "./pageStyles/home.css";
 import { useQuery } from "@tanstack/react-query";
 import { getImageUrl, GetTopProducts } from "../api/productApi";
 import Loading from "../utils/Loading";
+import logo from "../assets/jestertech-logo.png";
 
 const Home = () => {
 
@@ -25,9 +27,14 @@ const Home = () => {
                 <div className="hero-container">
                     <div className="hero-content">
 
+                        <span className="hero-badge">
+                            <BrandMark className="hero-badge-mark" />
+                            The Court of Tech · Prishtine
+                        </span>
+
                         <h1 className="hero-title">
                             Next-Gen Tech, <br />
-                                Intelligently Compared.
+                                <span className="hero-title-accent">Intelligently Compared.</span>
                         </h1>
 
                         <p className="hero-description">
@@ -67,6 +74,22 @@ const Home = () => {
             <Services />
             <Featured />
             <Brands />
+
+            <section className="brand-band">
+                <div className="brand-band-inner">
+                    <img src={logo} alt="JesterTech emblem" className="brand-band-logo" />
+                    <div className="brand-band-copy">
+                        <h2 className="brand-band-title">Play fool. Buy smart.</h2>
+                        <p>
+                            JesterTech is Kosovo's court of technology — every device tested,
+                            compared and priced without the royal runaround.
+                        </p>
+                        <Button className="brand-band-cta" type="button" onClick={() => navigate("/about")}>
+                            Meet the court
+                        </Button>
+                    </div>
+                </div>
+            </section>
         </div>
     );
 }

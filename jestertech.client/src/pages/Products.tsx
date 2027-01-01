@@ -15,6 +15,7 @@ import NoInfo from "../utils/NoInfo";
 import ErrorUtil from "../utils/ErrorUtil";
 import { faRotate } from "@fortawesome/free-solid-svg-icons/faRotate";
 import { useAuthHook } from "../hooks/useAuthHook";
+import BrandMark from "../components/ui/BrandMark";
 
 
 const Products = () => {
@@ -35,6 +36,13 @@ const Products = () => {
 
     return (
         <main className="products-container">
+            <header className="products-hero">
+                <span className="products-eyebrow">
+                    <BrandMark className="products-eyebrow-mark" />
+                    The Court's Catalogue
+                </span>
+                <h1 className="products-title">Every Device in the Court</h1>
+            </header>
             <div className="productSearch-container">
                 {
                  isError &&

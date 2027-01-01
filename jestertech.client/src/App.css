@@ -1,5 +1,5 @@
 ﻿/*font*/
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Grenze+Gotisch:wght@500;600;700&display=swap");
 
 
 /*reset */
@@ -16,6 +16,10 @@
     --color-primary-light: hsl(0, 70%, 92%);
     --color-accent: hsl(42, 65%, 55%);
     --color-accent-soft: hsl(42, 70%, 90%);
+/* brand band colors (theme-invariant) */
+    --color-ink: hsl(0, 20%, 7%);
+    --color-ink-soft: hsl(0, 15%, 12%);
+    --color-bone: hsl(40, 30%, 92%);
 /* utils colors*/
     --color-success: hsl(145, 55%, 40%);
     --color-success-bg: hsl(145, 60%, 92%);
@@ -47,6 +51,7 @@
     /* Font family */
 
     --font-primary: "Inter", system-ui, -apple-system, sans-serif;
+    --font-display: "Grenze Gotisch", var(--font-primary);
     /* Font weights */
 
     --fw-light: 300;

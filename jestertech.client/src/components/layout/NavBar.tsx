@@ -15,6 +15,7 @@ import { faChartBar } from "@fortawesome/free-solid-svg-icons/faChartBar";
 import { faStore } from "@fortawesome/free-solid-svg-icons/faStore";
 import { ToolTip, ToolTipContent, ToolTipTrigger } from "../ui/CustomToolTip";
 import SearchOverlay from "../products/SearchOverlay";
+import BrandMark from "../ui/BrandMark";
 
 const NavBar = () => {
     const { toggleMode, mode } = useToggleModeHook();
@@ -45,7 +46,10 @@ const NavBar = () => {
                         className="navbar-title"
                         type="button"
                         onClick={() => navigate("/")}                    >
-                        JesterTech
+                        <BrandMark className="navbar-mark" />
+                        <span className="brand-wordmark">
+                            Jester<span className="brand-wordmark-accent">Tech</span>
+                        </span>
                     </Button>
                 </div>
                 <div className="navbar-right">

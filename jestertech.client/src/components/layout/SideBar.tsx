@@ -11,6 +11,7 @@ import { NavigationSideBar } from "../../types/sidebarTypes";
 import { useAuthHook } from "../../hooks/useAuthHook";
 import ErrorUtil from "../../utils/ErrorUtil";
 import NoInfo from "../../utils/NoInfo";
+import BrandMark from "../ui/BrandMark";
 
 
 const SideBar = () => {
@@ -41,7 +42,12 @@ const SideBar = () => {
     return (
         <div className="sidebar-container" ref={sideBarRef}>
             <div className="sidebar-close">
-                <h4>JesterTech</h4>
+                <span className="sidebar-brand">
+                    <BrandMark className="sidebar-mark" />
+                    <span className="brand-wordmark">
+                        Jester<span className="brand-wordmark-accent">Tech</span>
+                    </span>
+                </span>
                 <Button
                     type="button"
                     onClick={() => openSideBarFunc()}

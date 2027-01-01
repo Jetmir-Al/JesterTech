@@ -2,13 +2,24 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faFacebook, faInstagram, faLinkedinIn, faYoutube } from "@fortawesome/free-brands-svg-icons";
 import { faEnvelope, faMapMarkerAlt, faPhone } from "@fortawesome/free-solid-svg-icons";
 import "./footer.css";
+import logo from "../../assets/jestertech-logo.png";
+import BrandMark from "../ui/BrandMark";
 
 const Footer = () => {
     return (
         <footer className="footer-container">
             <div className="footer-content">
                 <div className="footer-info brand-col">
-                    <h3 className="footer-brand">JesterTech</h3>
+                    <div className="footer-brand-lockup">
+                        <img src={logo} alt="JesterTech logo" className="footer-logo" />
+                        <span className="brand-wordmark footer-wordmark">
+                            Jester<span className="brand-wordmark-accent">Tech</span>
+                        </span>
+                    </div>
+                    <p className="footer-tagline">
+                        <BrandMark className="footer-tagline-mark" />
+                        Tech worth trusting — with a wink.
+                    </p>
                     <p className="footer-desc">
                         Your ultimate destination for cutting-edge electronics, high-end smartphones,
                         gaming rigs, and smart home appliances in Kosovo.

@@ -10,6 +10,16 @@
     z-index: 90;
 }
 
+.navbar-container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-accent) 50%, var(--color-primary));
+}
+
 .navbar-left {
     display: flex;
     gap: 1rem;
@@ -25,6 +35,18 @@
     }
 .navbar-title {
     font: var(--h4);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.navbar-title .brand-wordmark {
+    font-size: 1.5rem;
+}
+
+.navbar-mark {
+    width: 1.7rem;
+    height: 1.7rem;
 }
 .navbar-right {
     display: flex;

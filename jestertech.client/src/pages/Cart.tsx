@@ -8,6 +8,7 @@ import { useState } from "react";
 import PurchaseForm from "../components/purchase/PurchaseForm";
 import { useAuthHook } from "../hooks/useAuthHook";
 import { useToggleAlertHook } from "../hooks/useToggle/useToggleAlert";
+import BrandMark from "../components/ui/BrandMark";
 
 const Cart = () => {
     const { cartItems, removeCartItem } = useCartHook();
@@ -28,6 +29,13 @@ const Cart = () => {
 
     return (
         <div className="cart-container">
+            <header className="cart-hero">
+                <span className="cart-eyebrow">
+                    <BrandMark className="cart-eyebrow-mark" />
+                    Your Coffer
+                </span>
+                <h1 className="cart-title">Shopping Cart</h1>
+            </header>
             <div className="cart-items-container">
                 {
                     cartItems.length === 0 ? <NoInfo noInfo="No cart items!" /> :
